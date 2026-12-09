@@ -1,6 +1,6 @@
 🍽️ BiteBalance – Smart Student Food Budgeting Platform
 
-Eat Smart. Spend Wise. Bite by Bite.
+ Eat Smart. Spend Wise. Bite by Bite.
 
 📌 About the Project
 
@@ -18,89 +18,59 @@ Students frequently face food affordability challenges towards the end of the mo
 
 Key problems include:
 
-Exhausting their monthly food allowance before the month ends.
-
-Reduced food delivery frequency during the last 7–10 days.
-
-Difficulty finding affordable and filling meals.
-
-Lack of proper monthly food expense tracking.
-
-Limited personalized recommendations based on spending capacity.
+- Exhausting their monthly food allowance before the month ends.
+- Reduced food delivery frequency during the last 7–10 days.
+- Difficulty finding affordable and filling meals.
+- Lack of proper monthly food expense tracking.
+- Limited personalized recommendations based on spending capacity.
 
 💡 Proposed Solution
 
 BiteBalance introduces two major components:
 
-Smart Food Wallet: Helps students allocate their monthly food budget, track expenses, calculate remaining balances, and receive spending alerts.
-
-Affordable Meal Discovery: Helps students discover meals under ₹100 and receive AI-powered recommendations based on their available budget and preferences.
+1. Smart Food Wallet: Helps students allocate their monthly food budget, track expenses, calculate remaining balances, and receive spending alerts.
+2. Affordable Meal Discovery: Helps students discover meals under ₹100 and receive AI-powered recommendations based on their available budget and preferences.
 
 Together, these features aim to improve food affordability for students while creating opportunities for increased order frequency and customer retention for Swiggy.
 
 ✨ Key Features
 
 1. Monthly Food Wallet
-
-Set a personalized monthly food budget.
-
-Allocate the budget across the remaining days.
-
-Track food expenses.
-
-View the remaining wallet balance.
-
-Calculate recommended daily spending limits.
-
-Receive alerts when spending exceeds the planned budget.
+- Set a personalized monthly food budget.
+- Allocate the budget across the remaining days.
+- Track food expenses.
+- View the remaining wallet balance.
+- Calculate recommended daily spending limits.
+- Receive alerts when spending exceeds the planned budget.
 
 2. Affordable Meal Discovery
-
-Discover meals priced under ₹100.
-
-Explore budget-friendly restaurants.
-
-Filter meals based on available spending limits.
-
-Find affordable meal combinations.
-
-Prioritize value for money.
+- Discover meals priced under ₹100.
+- Explore budget-friendly restaurants.
+- Filter meals based on available spending limits.
+- Find affordable meal combinations.
+- Prioritize value for money.
 
 3. AI-Powered Meal Recommendations
-
-Personalized meal suggestions based on the remaining budget.
-
-Recommendations based on food preferences.
-
-Smart meal suggestions to prevent overspending.
-
-Affordable weekly meal planning.
+- Personalized meal suggestions based on the remaining budget.
+- Recommendations based on food preferences.
+- Smart meal suggestions to prevent overspending.
+- Affordable weekly meal planning.
 
 4. Smart Budget Insights
-
-Analyze monthly food spending patterns.
-
-Identify high-spending periods.
-
-Display daily and weekly expense summaries.
-
-Suggest ways to distribute the remaining budget.
+- Analyze monthly food spending patterns.
+- Identify high-spending periods.
+- Display daily and weekly expense summaries.
+- Suggest ways to distribute the remaining budget.
 
 ⚙️ How It Works
 
-Students enter their monthly food allowance.
-
-BiteBalance calculates their recommended daily food budget.
-
-Students explore affordable meals through budget-based discovery.
-
-AI recommends suitable meals based on their remaining balance and preferences.
-
-Students track their expenses through the food wallet.
-
-The remaining balance is updated after each recorded order.
-
-Spending alerts help students stay within their monthly budget.
+1. Students enter their monthly food allowance.
+2. BiteBalance calculates their recommended daily food budget.
+3. Students explore affordable meals through budget-based discovery.
+4. AI recommends suitable meals based on their remaining balance and preferences.
+5. Students track their expenses through the food wallet.
+6. The remaining balance is updated after each recorded order.
+7. Spending alerts help students stay within their monthly budget.
 
 🔬 Research and Validation
 
@@ -108,19 +78,13 @@ Primary research is an important part of BiteBalance.
 
 The team will conduct student surveys and interviews to understand:
 
-Monthly food allowances.
-
-Average food delivery expenditure.
-
-Spending patterns across different weeks.
-
-Affordability challenges during the last week.
-
-Preferred meal prices.
-
-Interest in budget-based food discovery.
-
-Willingness to use a monthly food wallet.
+- Monthly food allowances.
+- Average food delivery expenditure.
+- Spending patterns across different weeks.
+- Affordability challenges during the last week.
+- Preferred meal prices.
+- Interest in budget-based food discovery.
+- Willingness to use a monthly food wallet.
 
 The collected responses will be analyzed to identify the strongest affordability pain points and validate the proposed solution.
 
@@ -130,33 +94,13 @@ The team will also research existing Swiggy features, competitor solutions, and 
 
 The proposed implementation may include:
 
-Component
-
-Technology
-
-Frontend
-
-React.js, HTML, CSS, JavaScript
-
-Backend
-
-Node.js, Express.js
-
-Database
-
-MongoDB
-
-AI Recommendations
-
-LLM-based integration
-
-Platform Integration
-
-Swiggy MCP
-
-Data Retrieval
-
-Available restaurant and menu MCP capabilities
+| Component | Technology |
+| Frontend | React.js, HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| AI Recommendations | LLM-based integration |
+| Platform Integration | Swiggy MCP |
+| Data Retrieval | Available restaurant and menu MCP capabilities |
 
 Final integrations will depend on the tools and capabilities exposed through Swiggy MCP.
 
@@ -165,42 +109,28 @@ Final integrations will depend on the tools and capabilities exposed through Swi
 BiteBalance aims to create value for both students and Swiggy.
 
 For Students
-
-Better monthly food expense management.
-
-Access to affordable meals.
-
-Personalized food recommendations.
-
-Reduced financial stress towards the end of the month.
+- Better monthly food expense management.
+- Access to affordable meals.
+- Personalized food recommendations.
+- Reduced financial stress towards the end of the month.
 
 For Swiggy
-
-Increased student engagement.
-
-Improved order frequency.
-
-Better customer retention.
-
-Opportunities to capture price-sensitive customers.
-
-Increased restaurant order volume through affordable meal discovery.
+- Increased student engagement.
+- Improved order frequency.
+- Better customer retention.
+- Opportunities to capture price-sensitive customers.
+- Increased restaurant order volume through affordable meal discovery.
 
 📈 Success Metrics
 
 The proposed solution can be evaluated using:
 
-Orders per student per month.
-
-Order frequency during the final 7–10 days.
-
-Average food spending per student.
-
-Number of meals discovered under ₹100.
-
-Engagement with AI recommendations.
-
-Customer retention after 3 and 6 months.
+- Orders per student per month.
+- Order frequency during the final 7–10 days.
+- Average food spending per student.
+- Number of meals discovered under ₹100.
+- Engagement with AI recommendations.
+- Customer retention after 3 and 6 months.
 
 👥 Team Contributions
 
@@ -209,72 +139,47 @@ The project is equally divided between two team members, with each contributing 
 Person 1 – Sankeerthana (50%)
 
 Research and Analysis
-
-Conduct student surveys and interviews.
-
-Analyze responses and identify the strongest affordability pain points.
-
-Research existing Swiggy features and competitor solutions.
+- Conduct student surveys and interviews.
+- Analyze responses and identify the strongest affordability pain points.
+- Research existing Swiggy features and competitor solutions.
 
 Core Product Design and Development
-
-Design the Monthly Food Wallet.
-
-Develop wallet and budget allocation functionality.
-
-Implement expense tracking.
-
-Develop remaining balance calculations.
-
-Implement spending alerts.
+- Design the Monthly Food Wallet.
+- Develop wallet and budget allocation functionality.
+- Implement expense tracking.
+- Develop remaining balance calculations.
+- Implement spending alerts.
 
 Presentation
-
-Prepare the Campus Insight slide.
-
-Contribute to the Solution slide.
+- Prepare the Campus Insight slide.
+- Contribute to the Solution slide.
 
 Person 2 – Siddhi (50%)
 
 Research and Analysis
-
-Conduct student surveys and interviews.
-
-Analyze spending patterns, monthly allowances, and meal preferences.
-
-Research Swiggy's business opportunities and revenue model.
+- Conduct student surveys and interviews.
+- Analyze spending patterns, monthly allowances, and meal preferences.
+- Research Swiggy's business opportunities and revenue model.
 
 Business Strategy and Smart Features
-
-Design the affordable meal discovery experience.
-
-Develop under-₹100 meal discovery.
-
-Implement AI-powered meal recommendations.
-
-Explore relevant Swiggy MCP integrations.
+- Design the affordable meal discovery experience.
+- Develop under-₹100 meal discovery.
+- Implement AI-powered meal recommendations.
+- Explore relevant Swiggy MCP integrations.
 
 Presentation
-
-Prepare the Business Impact slide.
-
-Contribute to the Solution slide.
+- Prepare the Business Impact slide.
+- Contribute to the Solution slide.
 
 🚀 Future Enhancements
 
-Parent-funded food top-ups.
-
-College ID-based student verification.
-
-Student-exclusive discounts.
-
-Group ordering for hostel students.
-
-Advanced monthly spending analytics.
-
-Personalized weekly meal planning.
-
-Smart month-end offers.
+- Parent-funded food top-ups.
+- College ID-based student verification.
+- Student-exclusive discounts.
+- Group ordering for hostel students.
+- Advanced monthly spending analytics.
+- Personalized weekly meal planning.
+- Smart month-end offers.
 
 🌟 Conclusion
 
@@ -286,16 +191,10 @@ Eat Smart. Spend Wise. Bite by Bite. 🍽️
 
 📌 Project Information
 
-Project Name: BiteBalance
-
-Domain: FoodTech | AI | Budget Management
-
-Platform: Swiggy Ecosystem
-
-Integration: Swiggy MCP
-
-Team Size: 2 Members
-
-Team Contribution: 50% – 50%
-
-Project Status: Prototype Development
+- Project Name: BiteBalance
+- Domain: FoodTech | AI | Budget Management
+- Platform: Swiggy Ecosystem
+- Integration: Swiggy MCP
+- Team Size: 2 Members
+- Team Contribution: 50% – 50%
+- Project Status: Prototype Development
