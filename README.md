@@ -1,8 +1,10 @@
-🍽️ BiteBalance – Smart Student Food Budgeting Platform
+# 🍽️ BiteBalance – Smart Student Food Budgeting Platform
 
- Eat Smart. Spend Wise. Bite by Bite.
+### *Eat Smart. Spend Wise. Bite by Bite.*
 
-📌 About the Project
+---
+
+## 📌 1. About the Project
 
 BiteBalance is a student-focused food budgeting solution designed to make food delivery more affordable for college students through Swiggy's ecosystem.
 
@@ -12,30 +14,40 @@ BiteBalance aims to solve this problem by combining monthly food budget manageme
 
 The platform helps students track their expenses, manage their remaining balance, discover meals under ₹100, and make smarter food choices throughout the month.
 
-🎯 Problem Statement
+---
+
+## 🎯 2. Problem Statement
 
 Students frequently face food affordability challenges towards the end of the month.
 
-Key problems include:
-
+**Key problems include:**
 - Exhausting their monthly food allowance before the month ends.
 - Reduced food delivery frequency during the last 7–10 days.
 - Difficulty finding affordable and filling meals.
 - Lack of proper monthly food expense tracking.
 - Limited personalized recommendations based on spending capacity.
 
-💡 Proposed Solution
+---
+
+## 💡 3. Proposed Solution
 
 BiteBalance introduces two major components:
 
-1. Smart Food Wallet: Helps students allocate their monthly food budget, track expenses, calculate remaining balances, and receive spending alerts.
-2. Affordable Meal Discovery: Helps students discover meals under ₹100 and receive AI-powered recommendations based on their available budget and preferences.
+**1. Smart Food Wallet**
+
+Helps students allocate their monthly food budget, track expenses, calculate remaining balances, and receive spending alerts.
+
+**2. Affordable Meal Discovery**
+
+Helps students discover meals under ₹100 and receive AI-powered recommendations based on their available budget and preferences.
 
 Together, these features aim to improve food affordability for students while creating opportunities for increased order frequency and customer retention for Swiggy.
 
-✨ Key Features
+---
 
-1. Monthly Food Wallet
+## ✨ 4. Key Features
+
+### 4.1 Monthly Food Wallet
 - Set a personalized monthly food budget.
 - Allocate the budget across the remaining days.
 - Track food expenses.
@@ -43,26 +55,28 @@ Together, these features aim to improve food affordability for students while cr
 - Calculate recommended daily spending limits.
 - Receive alerts when spending exceeds the planned budget.
 
-2. Affordable Meal Discovery
+### 4.2 Affordable Meal Discovery
 - Discover meals priced under ₹100.
 - Explore budget-friendly restaurants.
 - Filter meals based on available spending limits.
 - Find affordable meal combinations.
 - Prioritize value for money.
 
-3. AI-Powered Meal Recommendations
+### 4.3 AI-Powered Meal Recommendations
 - Personalized meal suggestions based on the remaining budget.
 - Recommendations based on food preferences.
 - Smart meal suggestions to prevent overspending.
 - Affordable weekly meal planning.
 
-4. Smart Budget Insights
+### 4.4 Smart Budget Insights
 - Analyze monthly food spending patterns.
 - Identify high-spending periods.
 - Display daily and weekly expense summaries.
 - Suggest ways to distribute the remaining budget.
 
-⚙️ How It Works
+---
+
+## ⚙️ 5. How It Works
 
 1. Students enter their monthly food allowance.
 2. BiteBalance calculates their recommended daily food budget.
@@ -72,7 +86,9 @@ Together, these features aim to improve food affordability for students while cr
 6. The remaining balance is updated after each recorded order.
 7. Spending alerts help students stay within their monthly budget.
 
-🔬 Research and Validation
+---
+
+## 🔬 6. Research and Validation
 
 Primary research is an important part of BiteBalance.
 
@@ -90,11 +106,14 @@ The collected responses will be analyzed to identify the strongest affordability
 
 The team will also research existing Swiggy features, competitor solutions, and business opportunities.
 
-🛠️ Technology Stack
+---
+
+## 🛠️ 7. Technology Stack
 
 The proposed implementation may include:
 
 | Component | Technology |
+|---|---|
 | Frontend | React.js, HTML, CSS, JavaScript |
 | Backend | Node.js, Express.js |
 | Database | MongoDB |
@@ -102,26 +121,30 @@ The proposed implementation may include:
 | Platform Integration | Swiggy MCP |
 | Data Retrieval | Available restaurant and menu MCP capabilities |
 
-Final integrations will depend on the tools and capabilities exposed through Swiggy MCP.
+*Final integrations will depend on the tools and capabilities exposed through Swiggy MCP.*
 
-📊 Business Impact
+---
+
+## 📊 8. Business Impact
 
 BiteBalance aims to create value for both students and Swiggy.
 
-For Students
+### For Students
 - Better monthly food expense management.
 - Access to affordable meals.
 - Personalized food recommendations.
 - Reduced financial stress towards the end of the month.
 
-For Swiggy
+### For Swiggy
 - Increased student engagement.
 - Improved order frequency.
 - Better customer retention.
 - Opportunities to capture price-sensitive customers.
 - Increased restaurant order volume through affordable meal discovery.
 
-📈 Success Metrics
+---
+
+## 📈 9. Success Metrics
 
 The proposed solution can be evaluated using:
 
@@ -132,46 +155,50 @@ The proposed solution can be evaluated using:
 - Engagement with AI recommendations.
 - Customer retention after 3 and 6 months.
 
-👥 Team Contributions
+---
+
+## 👥 10. Team Contributions
 
 The project is equally divided between two team members, with each contributing 50% to research, development, and overall implementation.
 
-Person 1 – Sankeerthana (50%)
+### Person 1 – Sankeerthana (50%)
 
-Research and Analysis
+**A. Research and Analysis**
 - Conduct student surveys and interviews.
 - Analyze responses and identify the strongest affordability pain points.
 - Research existing Swiggy features and competitor solutions.
 
-Core Product Design and Development
+**B. Core Product Design and Development**
 - Design the Monthly Food Wallet.
 - Develop wallet and budget allocation functionality.
 - Implement expense tracking.
 - Develop remaining balance calculations.
 - Implement spending alerts.
 
-Presentation
+**C. Presentation**
 - Prepare the Campus Insight slide.
 - Contribute to the Solution slide.
 
-Person 2 – Siddhi (50%)
+### Person 2 – Siddhi (50%)
 
-Research and Analysis
+**A. Research and Analysis**
 - Conduct student surveys and interviews.
 - Analyze spending patterns, monthly allowances, and meal preferences.
 - Research Swiggy's business opportunities and revenue model.
 
-Business Strategy and Smart Features
+**B. Business Strategy and Smart Features**
 - Design the affordable meal discovery experience.
 - Develop under-₹100 meal discovery.
 - Implement AI-powered meal recommendations.
 - Explore relevant Swiggy MCP integrations.
 
-Presentation
+**C. Presentation**
 - Prepare the Business Impact slide.
 - Contribute to the Solution slide.
 
-🚀 Future Enhancements
+---
+
+## 🚀 11. Future Enhancements
 
 - Parent-funded food top-ups.
 - College ID-based student verification.
@@ -181,20 +208,26 @@ Presentation
 - Personalized weekly meal planning.
 - Smart month-end offers.
 
-🌟 Conclusion
+---
+
+## 🌟 12. Conclusion
 
 BiteBalance aims to make food delivery more accessible to college students by addressing one of their common challenges: managing food expenses throughout the month.
 
 By combining a smart monthly food wallet with affordable meal discovery and AI-powered recommendations, BiteBalance creates a smarter food ordering experience while opening new opportunities for Swiggy.
 
-Eat Smart. Spend Wise. Bite by Bite. 🍽️
+### *Eat Smart. Spend Wise. Bite by Bite.* 🍽️
 
-📌 Project Information
+---
 
-- Project Name: BiteBalance
-- Domain: FoodTech | AI | Budget Management
-- Platform: Swiggy Ecosystem
-- Integration: Swiggy MCP
-- Team Size: 2 Members
-- Team Contribution: 50% – 50%
-- Project Status: Prototype Development
+## 📌 Project Information
+
+| Detail | Description |
+|---|---|
+| Project Name | BiteBalance |
+| Domain | FoodTech \| AI \| Budget Management |
+| Platform | Swiggy Ecosystem |
+| Integration | Swiggy MCP |
+| Team Size | 2 Members |
+| Team Contribution | 50% – 50% |
+| Project Status | Prototype Development |
