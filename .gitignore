@@ -21,3 +21,8 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Database files
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm

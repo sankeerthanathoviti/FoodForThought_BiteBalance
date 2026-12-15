@@ -167,15 +167,15 @@ export default function SpendingHistory({ expenses, onEditExpense, onDeleteExpen
         </div>
 
         <div className="summary-card">
-          <div className="summary-label">Logged Meals & Items</div>
+          <div className="summary-label">Orders & Meals</div>
           <div className="summary-value">{filteredExpenses.length}</div>
           <div className="summary-meta">Across {analytics.dailySeries.length} active day(s)</div>
         </div>
 
         <div className="summary-card">
-          <div className="summary-label">Average Cost per Entry</div>
+          <div className="summary-label">Average Cost per Order</div>
           <div className="summary-value">{formatINR(avgMeal)}</div>
-          <div className="summary-meta">Mean spend per transaction</div>
+          <div className="summary-meta">Mean spend per order/meal</div>
         </div>
       </section>
 
@@ -206,21 +206,21 @@ export default function SpendingHistory({ expenses, onEditExpense, onDeleteExpen
                 <ResponsiveContainer>
                   <AreaChart data={analytics.dailySeries} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
                     <defs>
-                      <linearGradient id="sageFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#829B82" stopOpacity={0.28} />
-                        <stop offset="95%" stopColor="#829B82" stopOpacity={0.02} />
+                      <linearGradient id="orangeFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#F97316" stopOpacity={0.32} />
+                        <stop offset="95%" stopColor="#F97316" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#EAECE8" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fill: '#858B85', fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#858B85', fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F1E6DC" vertical={false} />
+                    <XAxis dataKey="label" tick={{ fill: '#74675F', fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: '#74675F', fontSize: 12 }} axisLine={false} tickLine={false} />
                     <Tooltip content={<CustomTooltip />} />
                     <Area
                       type="monotone"
                       dataKey="amount"
-                      stroke="#829B82"
-                      strokeWidth={2.4}
-                      fill="url(#sageFill)"
+                      stroke="#EA580C"
+                      strokeWidth={2.5}
+                      fill="url(#orangeFill)"
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -238,11 +238,11 @@ export default function SpendingHistory({ expenses, onEditExpense, onDeleteExpen
               <div style={{ width: '100%', height: 260 }}>
                 <ResponsiveContainer>
                   <BarChart data={analytics.weeklySeries} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#EAECE8" vertical={false} />
-                    <XAxis dataKey="week" tick={{ fill: '#858B85', fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#858B85', fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F1E6DC" vertical={false} />
+                    <XAxis dataKey="week" tick={{ fill: '#74675F', fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: '#74675F', fontSize: 12 }} axisLine={false} tickLine={false} />
                     <Tooltip content={<CustomTooltip />} />
-                    <Bar dataKey="amount" fill="#829B82" radius={[8, 8, 0, 0]} maxBarSize={44} />
+                    <Bar dataKey="amount" fill="#F97316" radius={[8, 8, 0, 0]} maxBarSize={44} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -275,7 +275,7 @@ export default function SpendingHistory({ expenses, onEditExpense, onDeleteExpen
                       {nonZeroCategories.map((entry) => (
                         <Cell
                           key={entry.name}
-                          fill={CATEGORY_COLORS[entry.name] || '#D5CCB9'}
+                          fill={CATEGORY_COLORS[entry.name] || '#E5C7AE'}
                           stroke="#FFFFFF"
                           strokeWidth={2}
                         />
@@ -306,7 +306,7 @@ export default function SpendingHistory({ expenses, onEditExpense, onDeleteExpen
                           width: 12,
                           height: 12,
                           borderRadius: 4,
-                          backgroundColor: CATEGORY_COLORS[cat.name] || '#D5CCB9',
+                          backgroundColor: CATEGORY_COLORS[cat.name] || '#E5C7AE',
                           display: 'inline-block',
                         }}
                       />

@@ -1,13 +1,15 @@
-import React from 'react';
-import { Wallet, ShieldCheck, CalendarClock, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Wallet, ShieldCheck, CalendarClock, ArrowRight, PlusCircle, X } from 'lucide-react';
 import BudgetSetup from './BudgetSetup';
 import BudgetAlerts from './BudgetAlerts';
+import { ExpenseForm } from './AddExpense';
 import { formatINR } from '../utils/budgetUtils';
 
 export default function FoodWallet({
   budgetSettings,
   metrics,
   onSaveBudget,
+  onAddManualExpense,
   onNavigate,
 }) {
   const { pocketMoney, monthlyBudget, alertsEnabled } = budgetSettings;
@@ -19,6 +21,8 @@ export default function FoodWallet({
     utilizationPercent,
     trackMessage,
   } = metrics;
+
+  const [showManualModal, setShowManualModal] = useState(false);
 
   const nonFoodReserve = Math.max(0, pocketMoney - monthlyBudget);
   const foodShare = pocketMoney > 0 ? Math.round((monthlyBudget / pocketMoney) * 100) : 0;
@@ -37,7 +41,7 @@ export default function FoodWallet({
             <div>
               <h2 className="card-title">Monthly Food Wallet Overview</h2>
               <p className="card-subtitle">
-                How your monthly pocket money is divided between food and other essentials.
+                Automatically updated every time you confirm a restaurant order.
               </p>
             </div>
             <div className="summary-icon">
@@ -45,7 +49,7 @@ export default function FoodWallet({
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div
               style={{
                 display: 'flex',
@@ -72,10 +76,10 @@ export default function FoodWallet({
                 border: '1px solid var(--status-success-border)',
               }}
             >
-              <span style={{ color: 'var(--accent-sage-deep)', fontSize: 13.5, fontWeight: 600 }}>
+              <span style={{ color: 'var(--accent-deep)', fontSize: 13.5, fontWeight: 600 }}>
                 Reserved for Food ({foodShare}%)
               </span>
-              <strong className="font-display" style={{ color: 'var(--accent-sage-deep)' }}>
+              <strong className="font-display" style={{ color: 'var(--accent-deep)' }}>
                 {formatINR(monthlyBudget)}
               </strong>
             </div>
@@ -99,44 +103,58 @@ export default function FoodWallet({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: 12,
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: 10,
                 marginTop: 4,
               }}
             >
               <div
                 style={{
-                  padding: '14px',
+                  padding: '13px',
                   borderRadius: 12,
                   border: '1px solid var(--border-light)',
                   backgroundColor: '#fff',
                 }}
               >
                 <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Spent So Far</div>
-                <div className="font-display" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>
+                <div className="font-display" style={{ fontSize: 19, fontWeight: 700, marginTop: 4 }}>
                   {formatINR(totalSpent)}
                 </div>
               </div>
 
               <div
                 style={{
-                  padding: '14px',
+                  padding: '13px',
                   borderRadius: 12,
                   border: '1px solid var(--border-light)',
                   backgroundColor: '#fff',
                 }}
               >
-                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Remaining Balance</div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Remaining</div>
                 <div
                   className="font-display"
                   style={{
-                    fontSize: 20,
+                    fontSize: 19,
                     fontWeight: 700,
                     marginTop: 4,
-                    color: remainingBalance < 0 ? '#b45353' : 'var(--text-main)',
+                    color: remainingBalance < 0 ? '#DC2626' : 'var(--text-main)',
                   }}
                 >
                   {formatINR(remainingBalance)}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  padding: '13px',
+                  borderRadius: 12,
+                  border: '1px solid var(--border-light)',
+                  backgroundColor: '#fff',
+                }}
+              >
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Budget Used</div>
+                <div className="font-display" style={{ fontSize: 19, fontWeight: 700, marginTop: 4, color: 'var(--accent-deep)' }}>
+                  {utilizationPercent.toFixed(1)}%
                 </div>
               </div>
             </div>
@@ -189,7 +207,7 @@ export default function FoodWallet({
               padding: '12px 14px',
               borderRadius: 12,
               backgroundColor: 'var(--accent-secondary)',
-              color: 'var(--accent-sage-deep)',
+              color: 'var(--accent-deep)',
               fontSize: 13.5,
               fontWeight: 500,
               marginBottom: 18,
@@ -199,14 +217,25 @@ export default function FoodWallet({
             <span>{trackMessage}</span>
           </div>
 
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => onNavigate('add-expense')}
-          >
-            Record a Meal Expense
-            <ArrowRight size={16} />
-          </button>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => onNavigate('restaurants')}
+            >
+              Order from Restaurants
+              <ArrowRight size={16} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setShowManualModal(true)}
+              title="Optional secondary entry for offline cash/mess meals"
+            >
+              <PlusCircle size={14} />
+              Log Offline Meal
+            </button>
+          </div>
         </div>
       </div>
 
@@ -226,6 +255,47 @@ export default function FoodWallet({
           onSave={onSaveBudget}
         />
       </div>
+
+      {/* Optional Secondary Offline Expense Modal */}
+      {showManualModal && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Log optional offline meal expense"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowManualModal(false);
+          }}
+        >
+          <div className="modal-card">
+            <div className="card-header" style={{ marginBottom: 14 }}>
+              <div>
+                <h2 className="card-title">Log Offline Meal (Optional)</h2>
+                <p className="card-subtitle">
+                  Use this only for cash canteen or hostel mess payments outside restaurant ordering.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setShowManualModal(false)}
+                aria-label="Close modal"
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            <ExpenseForm
+              onSubmit={async (payload) => {
+                await onAddManualExpense(payload);
+                setShowManualModal(false);
+              }}
+              onCancel={() => setShowManualModal(false)}
+              submitLabel="Record Offline Expense"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

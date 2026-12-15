@@ -31,6 +31,7 @@ export default function ExpenseList({
   emptyTitle = 'No food expenses recorded yet',
   emptyText = 'Add your first meal or snack to start tracking your food balance.',
   onQuickAdd = null,
+  quickAddLabel = 'Add First Expense',
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -115,7 +116,7 @@ export default function ExpenseList({
               style={{ marginTop: 14 }}
               onClick={onQuickAdd}
             >
-              Add First Expense
+              {quickAddLabel}
             </button>
           )}
         </div>
@@ -135,6 +136,18 @@ export default function ExpenseList({
                     <div className="expense-name">{item.name}</div>
                     <div className="expense-meta">
                       <span className="category-badge">{item.category}</span>
+                      {item.source === 'order' && (
+                        <span
+                          className="category-badge"
+                          style={{
+                            backgroundColor: 'var(--accent-secondary)',
+                            color: 'var(--accent-deep)',
+                            borderColor: 'var(--status-success-border)',
+                          }}
+                        >
+                          Order
+                        </span>
+                      )}
                       <span>{formatDateShort(item.date)}</span>
                     </div>
                     {item.notes && <div className="expense-note">{item.notes}</div>}
@@ -174,20 +187,22 @@ export default function ExpenseList({
                           type="button"
                           className="icon-btn"
                           onClick={() => onEdit(item)}
-                          title="Edit expense"
+                          title="Edit category or notes"
                           aria-label={`Edit ${item.name}`}
                         >
                           <Pencil size={15} />
                         </button>
-                        <button
-                          type="button"
-                          className="icon-btn danger"
-                          onClick={() => setConfirmDeleteId(item.id)}
-                          title="Delete expense"
-                          aria-label={`Delete ${item.name}`}
-                        >
-                          <Trash2 size={15} />
-                        </button>
+                        {item.source !== 'order' && (
+                          <button
+                            type="button"
+                            className="icon-btn danger"
+                            onClick={() => setConfirmDeleteId(item.id)}
+                            title="Delete manual expense"
+                            aria-label={`Delete ${item.name}`}
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        )}
                       </>
                     )}
                   </div>

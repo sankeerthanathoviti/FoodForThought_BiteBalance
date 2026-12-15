@@ -157,13 +157,23 @@ export default function BudgetInsights({ metrics, onNavigate }) {
               <div className="recommendation-bullet">
                 <Lightbulb size={16} />
               </div>
-              <div>
+              <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 14.5, color: 'var(--text-main)' }}>
                   {rec.title}
                 </div>
                 <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginTop: 3 }}>
                   {rec.detail}
                 </p>
+                {rec.actionPage && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    style={{ marginTop: 8 }}
+                    onClick={() => onNavigate(rec.actionPage)}
+                  >
+                    {rec.actionLabel || 'Explore'}
+                  </button>
+                )}
               </div>
             </div>
           ))}

@@ -10,6 +10,7 @@ export function ExpenseForm({
   onCancel,
   submitLabel = 'Add Expense',
 }) {
+  const isOrderBacked = initialExpense?.source === 'order';
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState('Lunch');
@@ -88,6 +89,7 @@ export function ExpenseForm({
             className="input"
             placeholder="e.g., Campus Canteen Dosa, Mess Thali, Chai & Samosa"
             value={name}
+            disabled={isOrderBacked}
             onChange={(e) => setName(e.target.value)}
           />
           {errors.name && <span className="form-error">{errors.name}</span>}
@@ -105,6 +107,7 @@ export function ExpenseForm({
             className="input"
             placeholder="e.g., 140"
             value={amount}
+            disabled={isOrderBacked}
             onChange={(e) => setAmount(e.target.value)}
           />
           {errors.amount && <span className="form-error">{errors.amount}</span>}
@@ -119,6 +122,7 @@ export function ExpenseForm({
             type="date"
             className="input"
             value={date}
+            disabled={isOrderBacked}
             onChange={(e) => setDate(e.target.value)}
           />
           {errors.date && <span className="form-error">{errors.date}</span>}

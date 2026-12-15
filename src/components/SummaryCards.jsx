@@ -42,7 +42,7 @@ export default function SummaryCards({ metrics }) {
         </div>
         <div className="summary-value">{formatINR(totalSpent)}</div>
         <div className="summary-meta">
-          Across {monthExpenses.length} meal{monthExpenses.length === 1 ? '' : 's'} logged
+          Across {monthExpenses.length} order{monthExpenses.length === 1 ? '' : 's'} / meal{monthExpenses.length === 1 ? '' : 's'}
         </div>
       </div>
 
@@ -56,7 +56,7 @@ export default function SummaryCards({ metrics }) {
         <div
           className="summary-value"
           style={{
-            color: remainingBalance < 0 ? '#b45353' : 'var(--text-main)',
+            color: remainingBalance < 0 ? '#DC2626' : 'var(--text-main)',
           }}
         >
           {formatINR(remainingBalance)}

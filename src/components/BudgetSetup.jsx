@@ -145,8 +145,8 @@ export default function BudgetSetup({ pocketMoney, monthlyBudget, onSave }) {
           className="alert-card danger"
           style={{ marginTop: 16, marginBottom: 0, padding: '12px 14px' }}
         >
-          <Info size={16} color="#b44f4f" style={{ flexShrink: 0, marginTop: 2 }} />
-          <span style={{ fontSize: 13.5, color: '#9c4343', fontWeight: 500 }}>{error}</span>
+          <Info size={16} color="#DC2626" style={{ flexShrink: 0, marginTop: 2 }} />
+          <span style={{ fontSize: 13.5, color: '#991B1B', fontWeight: 500 }}>{error}</span>
         </div>
       )}
 

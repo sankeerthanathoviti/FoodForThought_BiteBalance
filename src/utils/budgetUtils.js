@@ -221,8 +221,16 @@ export function buildAnalyticsData(filteredExpenses) {
 }
 
 export function buildBudgetInsights(metrics) {
-  const { monthExpenses, totalSpent, monthlyBudget, avgDailySpend, remainingPercent, projectedMonthSpend, likelyToExceed } =
-    metrics;
+  const {
+    monthExpenses,
+    totalSpent,
+    monthlyBudget,
+    avgDailySpend,
+    dailyAllowance,
+    remainingPercent,
+    projectedMonthSpend,
+    likelyToExceed,
+  } = metrics;
 
   // Highest spending day
   const dayTotals = {};
@@ -254,34 +262,71 @@ export function buildBudgetInsights(metrics) {
     }
   });
 
-  // Tailored student recommendations
+  // Tailored student recommendations based on actual spending & order history
   const recommendations = [];
+  const highValueOrders = monthExpenses.filter((e) => Number(e.amount || 0) >= 160);
+  const under100Count = monthExpenses.filter((e) => Number(e.amount || 0) <= 100).length;
 
   if (monthExpenses.length === 0) {
     recommendations.push({
-      title: 'Start logging daily meals',
-      detail: 'Record even small chai or snack purchases so your daily allowance stays accurate.',
+      title: 'Start with affordable meals under ₹100',
+      detail: 'Place your first campus meal order to unlock personalized spending forecasts and daily allowance pacing.',
+      actionPage: 'affordable',
+      actionLabel: 'Explore Under ₹100 Meals',
+    });
+    recommendations.push({
+      title: 'Keep a small buffer for exam weeks',
+      detail: 'Reserving 10% of your monthly food wallet gives you cushion for late-night study snacks.',
+      actionPage: 'ai-planner',
+      actionLabel: 'Open AI Meal Advisor',
     });
   } else {
-    if (likelyToExceed && monthlyBudget > 0) {
+    if (dailyAllowance > 0 && avgDailySpend > dailyAllowance) {
+      recommendations.push({
+        title: 'Your average daily spending is higher than your recommended limit',
+        detail: `You are averaging ${formatINR(avgDailySpend)}/day against a recommended limit of ${formatINR(dailyAllowance)}/day. Switching your next 2–3 orders to under-₹100 combos will rebalance your month.`,
+        actionPage: 'affordable',
+        actionLabel: 'Browse Under ₹100 Meals',
+      });
+    } else if (likelyToExceed && monthlyBudget > 0) {
       recommendations.push({
         title: 'Slow down daily meal pace',
-        detail: `At ${formatINR(avgDailySpend)}/day, you are projected to spend ${formatINR(projectedMonthSpend)} this month. Swapping 2 restaurant meals a week for mess/home meals can bring you back under ${formatINR(monthlyBudget)}.`,
+        detail: `At ${formatINR(avgDailySpend)}/day, your projected spend (${formatINR(projectedMonthSpend)}) exceeds your ${formatINR(monthlyBudget)} budget. Use AI meal picks to stay on track.`,
+        actionPage: 'ai-planner',
+        actionLabel: 'Get AI Budget Picks',
       });
     } else if (monthlyBudget > 0) {
       recommendations.push({
         title: 'Maintain your steady balance',
-        detail: `Your projected month-end spend is ${formatINR(projectedMonthSpend)}, keeping you safely inside your ${formatINR(monthlyBudget)} budget.`,
+        detail: `Your projected month-end spend is ${formatINR(projectedMonthSpend)}, keeping you safely inside your ${formatINR(monthlyBudget)} budget with ~${formatINR(monthlyBudget - projectedMonthSpend)} saved.`,
+        actionPage: 'ai-planner',
+        actionLabel: 'See Weekly Planner',
+      });
+    }
+
+    if (highValueOrders.length >= 2) {
+      recommendations.push({
+        title: 'Reduce unnecessary high-value orders',
+        detail: `You have ${highValueOrders.length} orders of ₹160 or more this month. Replacing just two of those with ₹85–₹99 student combos saves over ${formatINR(140)}.`,
+        actionPage: 'affordable',
+        actionLabel: 'View Budget Combos',
+      });
+    } else if (under100Count < Math.ceil(monthExpenses.length / 2)) {
+      recommendations.push({
+        title: 'Explore affordable meals under ₹100',
+        detail: `Only ${under100Count} of your ${monthExpenses.length} orders were under ₹100. Adding budget bowls and tiffins stretches your wallet into the final week.`,
+        actionPage: 'affordable',
+        actionLabel: 'Discover Under ₹100',
       });
     }
 
     if (topCategory && topCategory.share >= 35) {
       const tipByCat = {
-        Snacks: 'Cafe snacks and coffee add up fast—try carrying a reusable bottle or snacks from your room pantry.',
-        Dinner: 'Dinner is your largest food category. Batch-prepping or using a monthly tiffin can cut dinner costs by 20–30%.',
-        Lunch: 'Lunch takes the biggest slice of your wallet. Comparing mess vs. canteen combos can free up weekly cash.',
-        Breakfast: 'Breakfast is leading your spend. Keeping oats, fruits, or bread in your room saves ~₹60 per morning.',
-        Other: 'Groceries and miscellaneous food items lead your spend—shopping with a weekly list prevents impulse buys.',
+        Snacks: 'Cafe snacks and coffee add up fast—try ₹49–₹59 chai & poha combos instead of pricey cafe drinks.',
+        Dinner: 'Dinner is your largest food category. Choosing ₹82–₹99 tiffin boxes or khichdi bowls cuts dinner spend by 25%.',
+        Lunch: 'Lunch takes the biggest slice of your wallet. Mini thalis and rajma bowls under ₹99 keep afternoon costs steady.',
+        Breakfast: 'Breakfast is leading your spend. Idli combos (₹65) or Indori poha (₹59) give solid morning energy under budget.',
+        Other: 'Miscellaneous food items lead your spend—planning meals weekly helps prevent impulse orders.',
       };
       recommendations.push({
         title: `Watch your ${topCategory.category} spending (${topCategory.share}% of total)`,
@@ -289,19 +334,17 @@ export function buildBudgetInsights(metrics) {
       });
     }
 
-    if (highestDay && monthlyBudget > 0 && highestDay.amount > monthlyBudget * 0.12) {
+    if (highestDay && monthlyBudget > 0 && highestDay.amount > monthlyBudget * 0.1) {
       recommendations.push({
-        title: `Balance out high-spend days`,
-        detail: `Your peak day (${formatDateShort(highestDay.date)}) cost ${formatINR(highestDay.amount)}. Follow a treat day with two lighter canteen/mess days to stay even.`,
+        title: 'Balance out high-spend days',
+        detail: `Your peak day (${formatDateShort(highestDay.date)}) cost ${formatINR(highestDay.amount)}. Follow a treat day with two lighter under-₹100 days to stay even.`,
       });
     }
 
-    if (recommendations.length < 3) {
-      recommendations.push({
-        title: 'Keep a small buffer for exam weeks',
-        detail: 'Saving 10% of your monthly food wallet gives you breathing room for late-night study snacks.',
-      });
-    }
+    recommendations.push({
+      title: 'Keep a small buffer for exam weeks',
+      detail: 'Saving ~10% of your monthly food wallet gives you stress-free room for late-night rolls and chai during submissions.',
+    });
   }
 
   return {

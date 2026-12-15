@@ -1,34 +1,50 @@
-import React, { useState } from 'react';
-import { Download, RotateCcw, Trash2, CheckCircle2, Bell } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Download, CheckCircle2, Bell, LogOut, Wallet, Utensils } from 'lucide-react';
+import BudgetSetup from './BudgetSetup';
 
 export default function Settings({
+  user,
   budgetSettings,
   expenses,
+  orders,
   onUpdateSettings,
-  onResetSampleData,
-  onClearAllExpenses,
+  onSaveBudget,
+  onLogout,
 }) {
   const [nameInput, setNameInput] = useState(budgetSettings.studentName || 'Student');
+  const [foodPreference, setFoodPreference] = useState(user?.foodPreference || 'All');
   const [savedMsg, setSavedMsg] = useState('');
-  const [confirmClear, setConfirmClear] = useState(false);
+  const [saving, setSaving] = useState(false);
 
-  const handleSaveProfile = (e) => {
+  useEffect(() => {
+    setNameInput(budgetSettings.studentName || 'Student');
+    setFoodPreference(user?.foodPreference || 'All');
+  }, [budgetSettings.studentName, user?.foodPreference]);
+
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
-    onUpdateSettings({
-      studentName: nameInput.trim() || 'Student',
-    });
-    setSavedMsg('Profile preferences saved.');
-    setTimeout(() => setSavedMsg(''), 2500);
+    setSaving(true);
+    try {
+      await onUpdateSettings({
+        fullName: nameInput.trim() || 'Student',
+        foodPreference,
+      });
+      setSavedMsg('Profile & meal preferences saved.');
+      setTimeout(() => setSavedMsg(''), 2500);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleExportCSV = () => {
-    const headers = ['ID', 'Name', 'Category', 'Amount (INR)', 'Date', 'Notes'];
+    const headers = ['ID', 'Name', 'Category', 'Amount (INR)', 'Date', 'Source', 'Notes'];
     const rows = expenses.map((e) => [
       e.id,
       `"${String(e.name || '').replace(/"/g, '""')}"`,
       e.category,
       e.amount,
       e.date,
+      e.source || 'order',
       `"${String(e.notes || '').replace(/"/g, '""')}"`,
     ]);
     const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
@@ -36,7 +52,7 @@ export default function Settings({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `bitebalance-expenses-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `bitebalance-transactions-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -48,15 +64,17 @@ export default function Settings({
         <section className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Student Profile & Alerts</h2>
-              <p className="card-subtitle">Personalize your greeting and budget notifications</p>
+              <h2 className="card-title">Student Profile & Preferences</h2>
+              <p className="card-subtitle">
+                Signed in as <strong>{user?.email}</strong>
+              </p>
             </div>
           </div>
 
           <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div className="form-field">
               <label className="form-label" htmlFor="student-name-input">
-                Display Name
+                Full Name
               </label>
               <input
                 id="student-name-input"
@@ -66,7 +84,25 @@ export default function Settings({
                 onChange={(e) => setNameInput(e.target.value)}
                 placeholder="Student"
               />
-              <span className="form-hint">Shown in your dashboard greeting (&ldquo;Hey, {nameInput.trim() || 'Student'}!&rdquo;).</span>
+            </div>
+
+            <div className="form-field">
+              <span className="form-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Utensils size={14} color="var(--accent-deep)" />
+                Dietary Preference (for AI Picks)
+              </span>
+              <div className="chip-group">
+                {['All', 'Veg', 'Non-Veg'].map((pref) => (
+                  <button
+                    key={pref}
+                    type="button"
+                    className={`chip ${foodPreference === pref ? 'active' : ''}`}
+                    onClick={() => setFoodPreference(pref)}
+                  >
+                    {pref}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div
@@ -81,7 +117,7 @@ export default function Settings({
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Bell size={17} color="var(--accent-sage-deep)" />
+                <Bell size={17} color="var(--accent-deep)" />
                 <div>
                   <div style={{ fontSize: 13.5, fontWeight: 600 }}>Automatic Budget Alerts</div>
                   <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
@@ -99,27 +135,27 @@ export default function Settings({
             </div>
 
             {savedMsg && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--accent-sage-deep)', fontSize: 13.5, fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--accent-deep)', fontSize: 13.5, fontWeight: 600 }}>
                 <CheckCircle2 size={16} />
                 <span>{savedMsg}</span>
               </div>
             )}
 
             <div>
-              <button type="submit" className="btn btn-primary">
-                Save Preferences
+              <button type="submit" className="btn btn-primary" disabled={saving}>
+                {saving ? 'Saving...' : 'Save Preferences'}
               </button>
             </div>
           </form>
         </section>
 
-        {/* Data & Storage */}
+        {/* Account & Data Export */}
         <section className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Data & Backup</h2>
+              <h2 className="card-title">Account & Data Export</h2>
               <p className="card-subtitle">
-                Your wallet & expenses are saved automatically in browser localStorage.
+                Your wallet, {orders.length} orders, and {expenses.length} transactions are persisted securely in the database.
               </p>
             </div>
           </div>
@@ -133,70 +169,42 @@ export default function Settings({
               disabled={expenses.length === 0}
             >
               <Download size={16} />
-              Export Expenses as CSV ({expenses.length} entries)
+              Export Transactions as CSV ({expenses.length} entries)
             </button>
 
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-danger-ghost"
               style={{ justifyContent: 'flex-start' }}
-              onClick={onResetSampleData}
+              onClick={onLogout}
             >
-              <RotateCcw size={16} />
-              Restore Realistic Sample Data
+              <LogOut size={16} />
+              Log Out of BiteBalance
             </button>
-
-            {!confirmClear ? (
-              <button
-                type="button"
-                className="btn btn-danger-ghost"
-                style={{ justifyContent: 'flex-start' }}
-                onClick={() => setConfirmClear(true)}
-              >
-                <Trash2 size={16} />
-                Clear All Expense Entries
-              </button>
-            ) : (
-              <div
-                style={{
-                  padding: '12px 14px',
-                  borderRadius: 12,
-                  backgroundColor: 'var(--status-danger-bg)',
-                  border: '1px solid var(--status-danger-border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <span style={{ fontSize: 13, color: '#9c4343', fontWeight: 600 }}>
-                  Remove all {expenses.length} expenses?
-                </span>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <button
-                    type="button"
-                    className="btn btn-danger-ghost btn-sm"
-                    onClick={() => {
-                      onClearAllExpenses();
-                      setConfirmClear(false);
-                    }}
-                  >
-                    Yes, Clear All
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => setConfirmClear(false)}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </section>
       </div>
+
+      {/* Edit Monthly Food Budget Directly from Settings */}
+      <section className="card">
+        <div className="card-header">
+          <div>
+            <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Wallet size={18} color="var(--accent-primary)" />
+              Edit Monthly Pocket Money & Food Budget
+            </h2>
+            <p className="card-subtitle">
+              Update your monthly food allocation anytime. Remaining balance and daily limits recalculate automatically.
+            </p>
+          </div>
+        </div>
+
+        <BudgetSetup
+          pocketMoney={budgetSettings.pocketMoney}
+          monthlyBudget={budgetSettings.monthlyBudget}
+          onSave={onSaveBudget}
+        />
+      </section>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import React from 'react';
-import { Calendar, User } from 'lucide-react';
+import { Calendar, User, ShoppingBag } from 'lucide-react';
 
-export default function Header({ studentName, onOpenSettings }) {
+export default function Header({ studentName, cartCount, onOpenCart, onOpenSettings }) {
   const now = new Date();
   const currentMonthYear = now.toLocaleDateString('en-IN', {
     month: 'long',
@@ -14,14 +14,25 @@ export default function Header({ studentName, onOpenSettings }) {
     <header className="dashboard-header">
       <div>
         <h1 className="header-greeting">Hey, {displayName}! 👋</h1>
-        <p className="header-subtitle">Let&apos;s keep your food spending balanced.</p>
+        <p className="header-subtitle">Eat smart, order within budget, and stay balanced all month.</p>
       </div>
 
       <div className="header-right">
         <div className="month-pill" title="Active budget period">
-          <Calendar size={15} color="var(--accent-sage-deep)" />
+          <Calendar size={15} color="var(--accent-deep)" />
           <span>{currentMonthYear}</span>
         </div>
+
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          style={{ padding: '8px 14px', borderRadius: 999 }}
+          onClick={onOpenCart}
+          aria-label="Open food order cart"
+        >
+          <ShoppingBag size={15} />
+          <span>Cart{cartCount > 0 ? ` (${cartCount})` : ''}</span>
+        </button>
 
         <button
           type="button"

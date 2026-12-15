@@ -1,11 +1,11 @@
 export const FOOD_CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Other'];
 
 export const CATEGORY_COLORS = {
-  Breakfast: '#829B82',
-  Lunch: '#B6C7B4',
-  Dinner: '#D5CCB9',
-  Snacks: '#9FA59F',
-  Other: '#E6E0D4',
+  Breakfast: '#F97316',
+  Lunch: '#FB923C',
+  Dinner: '#C2410C',
+  Snacks: '#FDBA74',
+  Other: '#E5C7AE',
 };
 
 export const DEFAULT_BUDGET_SETTINGS = {

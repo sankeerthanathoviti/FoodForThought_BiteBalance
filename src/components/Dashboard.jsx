@@ -1,23 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  PlusCircle,
+  Store,
   Wallet,
   TrendingUp,
   ArrowRight,
   CheckCircle2,
   AlertCircle,
+  Sparkles,
+  Plus,
+  IndianRupee,
 } from 'lucide-react';
 import SummaryCards from './SummaryCards';
 import BudgetAlerts from './BudgetAlerts';
 import ExpenseList from './ExpenseList';
+import { api } from '../services/api';
 import { formatINR } from '../utils/budgetUtils';
 
 export default function Dashboard({
   metrics,
   budgetSettings,
+  orders,
   onNavigate,
   onEditExpense,
   onDeleteExpense,
+  onAddToCart,
 }) {
   const {
     monthExpenses,
@@ -31,6 +37,25 @@ export default function Dashboard({
     trackStatus,
     trackMessage,
   } = metrics;
+
+  const [aiPicks, setAiPicks] = useState([]);
+  const [aiNote, setAiNote] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getAIRecommendations({ mealSlot: 'All' })
+      .then((res) => {
+        if (active) {
+          setAiPicks((res.recommendations || []).slice(0, 3));
+          setAiNote(res.aiCoachNote || '');
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [totalSpent, monthlyBudget]);
 
   const clampedBarWidth = Math.min(100, Math.max(0, utilizationPercent));
   const barTone =
@@ -84,22 +109,117 @@ export default function Dashboard({
         </div>
       </section>
 
+      {/* AI Budget Picks Strip */}
+      {aiPicks.length > 0 && (
+        <section
+          className="card"
+          style={{
+            marginBottom: 20,
+            background: 'linear-gradient(135deg, #FFF9F4 0%, #FFF1E4 100%)',
+            borderColor: 'var(--status-success-border)',
+          }}
+          aria-label="AI meal recommendations for your budget"
+        >
+          <div className="card-header" style={{ marginBottom: 14 }}>
+            <div>
+              <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Sparkles size={17} color="var(--accent-primary)" />
+                AI Picks For Your Remaining Budget
+              </h2>
+              <p className="card-subtitle" style={{ color: '#6E3B1B' }}>
+                {aiNote || `Smart picks aligned with your ${formatINR(dailyAllowance)}/day limit`}
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => onNavigate('affordable')}
+              >
+                <IndianRupee size={13} />
+                Under ₹100 Meals
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => onNavigate('ai-planner')}
+              >
+                Open AI Advisor
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          <div className="meal-grid">
+            {aiPicks.map((item) => (
+              <div
+                key={item.id}
+                style={{
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: 14,
+                  padding: 14,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <span className="category-badge">{item.category}</span>
+                    <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--accent-deep)' }}>
+                      {item.matchScore}% Match
+                    </span>
+                  </div>
+                  <div style={{ fontWeight: 700, fontSize: 14.5, marginTop: 7 }}>{item.name}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>
+                    {item.restaurant_name}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <strong className="font-display" style={{ fontSize: 17 }}>
+                    {formatINR(item.price)}
+                  </strong>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() =>
+                      onAddToCart(item, {
+                        id: item.restaurant_id,
+                        name: item.restaurant_name,
+                      })
+                    }
+                  >
+                    <Plus size={13} />
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="dashboard-split">
-        {/* Recent Expenses */}
-        <section className="card" aria-label="Recent food expenses">
+        {/* Recent Food Orders & Activity */}
+        <section className="card" aria-label="Recent food orders and expenses">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Recent Food Expenses</h2>
-              <p className="card-subtitle">Your latest logged meals & snacks this month</p>
+              <h2 className="card-title">Recent Food Orders & Activity</h2>
+              <p className="card-subtitle">
+                Automatically recorded when you confirm restaurant orders ({orders.length} total orders)
+              </p>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                onClick={() => onNavigate('add-expense')}
+                onClick={() => onNavigate('restaurants')}
               >
-                <PlusCircle size={15} />
-                Add Expense
+                <Store size={15} />
+                Order Food
               </button>
             </div>
           </div>
@@ -110,9 +230,10 @@ export default function Dashboard({
             onDelete={onDeleteExpense}
             showFilters={false}
             limit={6}
-            emptyTitle="No meals logged this month"
-            emptyText="Start tracking your canteen meals, mess fees, and coffee runs."
-            onQuickAdd={() => onNavigate('add-expense')}
+            emptyTitle="No meals ordered this month yet"
+            emptyText="Explore affordable campus restaurants or meals under ₹100 to place your first order."
+            onQuickAdd={() => onNavigate('restaurants')}
+            quickAddLabel="Browse Restaurants"
           />
 
           {monthExpenses.length > 6 && (
@@ -120,9 +241,9 @@ export default function Dashboard({
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                onClick={() => onNavigate('add-expense')}
+                onClick={() => onNavigate('orders')}
               >
-                View all {monthExpenses.length} expenses
+                View Order History
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -198,10 +319,10 @@ export default function Dashboard({
                     : 'var(--accent-secondary)',
                 color:
                   trackStatus === 'exhausted'
-                    ? '#9e4444'
+                    ? '#991B1B'
                     : trackStatus === 'tight' || trackStatus === 'ahead'
-                    ? '#8d6418'
-                    : 'var(--accent-sage-deep)',
+                    ? '#92400E'
+                    : 'var(--accent-deep)',
                 fontSize: 13.5,
                 fontWeight: 500,
               }}
@@ -213,7 +334,7 @@ export default function Dashboard({
               )}
               <div>
                 <div>{trackMessage}</div>
-                <div style={{ fontSize: 12, opacity: 0.85, marginTop: 4 }}>
+                <div style={{ fontSize: 12, opacity: 0.88, marginTop: 4 }}>
                   Recommended limit: <strong>{formatINR(dailyAllowance)}/day</strong>
                 </div>
               </div>
